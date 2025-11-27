@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Available Job Offers in Canada – Visa Solutions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #d32f2f;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo img {
+      height: 40px;
+      content: url('imgs/logo.png');
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.6rem;
+    }
+
+    .nav-menu a {
+      color: white;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-menu a:hover {
+      opacity: 0.85;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px;
+    }
+
+    main {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+      color: #d32f2f;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imgs/secondbackground.jpg') no-repeat center center;
+      background-size: cover;
+      padding: 2rem 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* ===== Download Section ===== */
+    .download-section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .download-section h3 {
+      color: #d32f2f;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .download-image {
+      max-width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .download-image:hover {
+      transform: scale(1.02);
+    }
+
+    .download-link {
+      display: inline-block;
+      margin-top: 1rem;
+      background: #d32f2f;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .download-link:hover {
+      background: #b71c1c;
+    }
+
+    /* ===== Job Table ===== */
+    .job-table-container {
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+
+    .job-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .job-table th,
+    .job-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    .job-table th {
+      background: #d32f2f;
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .job-table tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .job-table tr:hover {
+      background: #f0f0f0;
+    }
+
+    .apply-btn {
+      display: inline-block;
+      background: #d32f2f;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .apply-btn:hover {
+      background: #b71c1c;
+    }
+
+    footer {
+      background: #fafafa;
+      padding: 1.8rem 0;
+      text-align: center;
+      border-top: 1px solid #eee;
+      margin-top: 3rem;
+      color: #666;
+    }
+
+    /* ===== Mobile Hamburger ===== */
+    @media (max-width: 767px) {
+      .nav-menu {
+        display: none !important;
+      }
+
+      .nav-menu.active {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #d32f2f;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        list-style: none;
+        gap: 0;
+      }
+
+      .nav-menu.active li {
+        text-align: left;
+        padding-left: 1.5rem;
+      }
+
+      .nav-menu.active a {
+        padding: 0.8rem 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .header-content {
+        justify-content: space-between;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .download-image {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <img src="imgs/logo.png" alt="Visa Solutions Logo">
+        <span>Visa Solutions</span>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="visa-services.html"><i class="fas fa-passport"></i> Visa Services</a></li>
+        <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Job Offers</a></li>
+        <li><a href="success-stories.html"><i class="fas fa-star"></i> Success Stories</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li><a href="contact.php"><i class="fas fa-envelope"></i> Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <h1>Available Job Offers in Canada</h1>
+          <p>Find your dream job and start your Canadian journey today.</p>
+        </div>
+      </section>
+
+      <!-- Download Job Offers Image -->
+      <section class="download-section">
+        <h3>View or Download Full Job List</h3>
+        <a href="imgs/joboffer.jpg" target="_blank" download>
+          <img src="imgs/joboffer.jpg" alt="" class="download-image">
+        </a>
+        <br>
+        <a href="imgs/joboffer.jpg" target="_blank" class="download-link">Download as Image</a>
+      </section>
+
+      <!-- Job Table -->
+      <div class="job-table-container">
+        <table class="job-table">
+          <thead>
+            <tr>
+              <th>S/N</th>
+              <th>Position</th>
+              <th>Salary (~$)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Site Engineer</td>
+              <td>7,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>TIG Welder/ Welder 3G, 4G, 5G</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Pipe Fitter</td>
+              <td>5,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Mechanical Engineer</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Power Operator</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Job Operator</td>
+              <td>5,000</td>
+                <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Heavy Driver</td>
+              <td>7,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Light Driver</td>
+              <td>6,500</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Paper Mill</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Rolling Mill</td>
+              <td>5,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Mechanical Foreman</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Electrical Supervisor</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Pipe Foreman</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>CNC & VMC Operators</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>CNS Programmers</td>
+              <td>6,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>Helper Office Boy/Girl</td>
+              <td>5,000</td>
+             <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>Time Keeper</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>Safety Officer</td>
+              <td>6,000</td>
+             <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>Database Administrator</td>
+              <td>6,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Software Developer</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>Mechanical Engineer</td>
+              <td>7,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>CNC Operator</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>NDT OR QC Inspector</td>
+              <td>6,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>Civil Engineer</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>IT Manager</td>
+              <td>7,000</td>
+             <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>26</td>
+              <td>Financial Supervisor</td>
+              <td>6,000</td>
+             <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>27</td>
+              <td>Managing Supervisor</td>
+              <td>7,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>28</td>
+              <td>Marketing Manager</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>29</td>
+              <td>Patrol Office Cashier</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>30</td>
+              <td>Sales Representative</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>31</td>
+              <td>Sales Manager</td>
+              <td>7,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>32</td>
+              <td>Plumber</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>33</td>
+              <td>Engineer</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>34</td>
+              <td>Customer Service</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>35</td>
+              <td>Forklift Operator</td>
+              <td>5,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>36</td>
+              <td>Reception</td>
+              <td>5,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>37</td>
+              <td>Painteacher</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>38</td>
+              <td>Machine Operator</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>39</td>
+              <td>Electrician</td>
+              <td>5,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>40</td>
+              <td>Delivery Truck Driver</td>
+              <td>6,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>41</td>
+              <td>Instrument Technician</td>
+              <td>6,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>42</td>
+              <td>Security Guard</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>43</td>
+              <td>Fabricator</td>
+              <td>5,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>44</td>
+              <td>HVAC Technician</td>
+              <td>7,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>45</td>
+              <td>Contraction Worker</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>46</td>
+              <td>AC Technician</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>47</td>
+              <td>Store Manager</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>48</td>
+              <td>Store Keeper</td>
+              <td>5,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>49</td>
+              <td>Electrical Technician</td>
+              <td>7,000</td>
+               <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+            <tr>
+              <td>50</td>
+              <td>Safety Officer</td>
+              <td>6,000</td>
+              <td><a href="contact.php?job=Site+Engineer" class="apply-btn">Apply</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Visa Solutions Worldwide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

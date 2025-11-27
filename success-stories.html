@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Success Stories – Visa Solutions Worldwide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #d32f2f;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo img {
+      height: 40px;
+      content: url('imgs/logo.png');
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.6rem;
+    }
+
+    .nav-menu a {
+      color: white;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-menu a:hover {
+      opacity: 0.85;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px;
+    }
+
+    main {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+      color: #d32f2f;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imgs/mainwk.png') no-repeat center center;
+      background-size: cover;
+      padding: 2rem 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* ===== Section Styles ===== */
+    .section {
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      color: #d32f2f;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .story-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .story-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .story-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 3px solid #d32f2f;
+    }
+
+    .story-caption {
+      padding: 0.8rem;
+      background: #f9f9f9;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    /* ===== Mobile Hamburger ===== */
+    @media (max-width: 767px) {
+      .nav-menu {
+        display: none !important;
+      }
+
+      .nav-menu.active {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #d32f2f;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        list-style: none;
+        gap: 0;
+      }
+
+      .nav-menu.active li {
+        text-align: left;
+        padding-left: 1.5rem;
+      }
+
+      .nav-menu.active a {
+        padding: 0.8rem 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .header-content {
+        justify-content: space-between;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .story-image {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <img src="imgs/logo.png" alt="Visa Solutions Logo">
+        <span>Visa Solutions</span>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="visa-services.html"><i class="fas fa-passport"></i> Visa Services</a></li>
+        <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Job Offers</a></li>
+        <li><a href="success-stories.html"><i class="fas fa-star"></i> Success Stories</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li><a href="contact.php"><i class="fas fa-envelope"></i> Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <h1>Success Stories</h1>
+          <p>Real people. Real visas. Real journeys to Canada.</p>
+        </div>
+      </section>
+
+      <!-- Work Permits -->
+      <section class="section">
+        <h2 class="section-title">Work Permits Approved</h2>
+        <div class="gallery-grid">
+          <div class="story-card">
+            <img src="imgs/wk1.png" alt="Work Permit - Engineer" class="story-image">
+            <div class="story-caption">Approved for Mechanical Engineer – Tunisia → Toronto</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/nurse.jpg" alt="Work Permit - Nurse" class="story-image">
+            <div class="story-caption">Nurse Work Permit Approved – Manila → Vancouver</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/IT.jpeg" alt="Work Permit - IT Specialist" class="story-image">
+            <div class="story-caption">IT Specialist – Delhi → Montreal (Approved in 2 Weeks)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Family Reunions -->
+      <section class="section">
+        <h2 class="section-title">Family Reunions</h2>
+        <div class="gallery-grid">
+          <div class="story-card">
+            <img src="imgs/Family1.png" alt="Family Reunion - Nigeria" class="story-image">
+            <div class="story-caption">Mother & Child Reunited – Amsterdam → Calgary</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/family2.png" alt="Family Reunion - Philippines" class="story-image">
+            <div class="story-caption">Spouse Sponsorship Approved – Cebu → Toronto</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/family3.png" alt="Happy Family in Canada" class="story-image">
+            <div class="story-caption">New Canadian Family – Celebrating First Christmas in Ottawa</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Office & Staff -->
+      <section class="section">
+        <h2 class="section-title">Our Team at Work</h2>
+        <div class="gallery-grid">
+          <div class="story-card">
+            <img src="imgs/office.png" alt="Our Office - Toronto" class="story-image">
+            <div class="story-caption">Our Toronto Office – Where Dreams Begin</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/team.png" alt="Staff Meeting" class="story-image">
+            <div class="story-caption">Team Meeting – Planning Your Visa Strategy</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/consultclient.png" alt="Consultant with Client" class="story-image">
+            <div class="story-caption">One-on-One Consultation – Personalized Service Guaranteed</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Passport & PR Cards -->
+      <section class="section">
+        <h2 class="section-title">Canada Passport & PR Cards</h2>
+        <div class="gallery-grid">
+          <div class="story-card">
+            <img src="imgs/passport.png" alt="Canada Passport" class="story-image">
+            <div class="story-caption">First Canadian Passport – Issued in 3 Weeks</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/prcard.png" alt="Permanent Resident Card" class="story-image">
+            <div class="story-caption">PR Card – Welcome to Canada!</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/prshowup.png" alt="PR Card Close-up" class="story-image">
+            <div class="story-caption">Your Permanent Resident Status – Official & Secure</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Journey -->
+      <section class="section">
+        <h2 class="section-title">Our Journey to Canada</h2>
+        <div class="gallery-grid">
+          <div class="story-card">
+            <img src="imgs/plane.png" alt="Our Plane" class="story-image">
+            <div class="story-caption">Your Flight to Canada – We Handle Everything Before You Board</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/toronto.jpeg" alt="Toronto Skyline" class="story-image">
+            <div class="story-caption">Toronto – Where Many of Our Clients Start Their New Life</div>
+          </div>
+          <div class="story-card">
+            <img src="imgs/mountain.png" alt="Vancouver Mountains" class="story-image">
+            <div class="story-caption">Vancouver – Nature, Opportunity, and New Beginnings</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Visa Solutions Worldwide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Visa Solutions Worldwide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #d32f2f;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo img {
+      height: 40px;
+      content: url('imgs/logo.png');
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.6rem;
+    }
+
+    .nav-menu a {
+      color: white;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-menu a:hover {
+      opacity: 0.85;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px;
+    }
+
+    main {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+      color: #d32f2f;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imgs/abt1.png') no-repeat center center;
+      background-size: cover;
+      padding: 2rem 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* ===== About Sections ===== */
+    .section {
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      color: #d32f2f;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-content {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      line-height: 1.8;
+    }
+
+    /* ===== Why Choose Us ===== */
+    .why-choose-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .why-item {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .why-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .why-item i {
+      font-size: 2.5rem;
+      color: #d32f2f;
+      margin-bottom: 0.8rem;
+    }
+
+    .why-item h3 {
+      color: #d32f2f;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== Testimonials ===== */
+    .testimonials {
+      background: #fafafa;
+      padding: 2rem 0;
+      margin-top: 2rem;
+    }
+
+    .testimonials .section-title {
+      color: #d32f2f;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 3px solid #d32f2f;
+    }
+
+    .testimonial-quote {
+      font-style: italic;
+      margin: 1rem 0;
+      color: #444;
+    }
+
+    .testimonial-name {
+      font-weight: 600;
+      color: #d32f2f;
+    }
+
+    .testimonial-country {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* ===== Success Gallery ===== */
+    .gallery-section {
+      background: white;
+      padding: 2rem 0;
+      margin-top: 2rem;
+    }
+
+    .gallery-section .section-title {
+      color: #d32f2f;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 3px solid #d32f2f;
+    }
+
+    .gallery-caption {
+      padding: 0.8rem;
+      background: #f9f9f9;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    footer {
+      background: #fafafa;
+      padding: 1.8rem 0;
+      text-align: center;
+      border-top: 1px solid #eee;
+      margin-top: 3rem;
+      color: #666;
+    }
+
+    /* ===== Mobile Hamburger ===== */
+    @media (max-width: 767px) {
+      .nav-menu {
+        display: none !important;
+      }
+
+      .nav-menu.active {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #d32f2f;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        list-style: none;
+        gap: 0;
+      }
+
+      .nav-menu.active li {
+        text-align: left;
+        padding-left: 1.5rem;
+      }
+
+      .nav-menu.active a {
+        padding: 0.8rem 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .header-content {
+        justify-content: space-between;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .testimonial-image,
+      .gallery-image {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <img src="imgs/logo.png" alt="Visa Solutions Logo">
+        <span>Visa Solutions</span>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="visa-services.html"><i class="fas fa-passport"></i> Visa Services</a></li>
+        <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Job Offers</a></li>
+        <li><a href="success-stories.html"><i class="fas fa-star"></i> Success Stories</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li><a href="contact.php"><i class="fas fa-envelope"></i> Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <h1>About Visa Solutions</h1>
+          <p>Your trusted partner for global visa and job placement services</p>
+        </div>
+      </section>
+
+      <!-- Who We Are -->
+      <section class="section">
+        <h2 class="section-title">Who We Are</h2>
+        <div class="section-content">
+          <p>We are a professional immigration and job placement agency headquartered in Canada, serving clients from over 50 countries worldwide.</p>
+          <p>Founded in 2018, our team of certified immigration consultants, legal advisors, and job placement specialists work tirelessly to ensure your journey to Canada is smooth, legal, and successful.</p>
+          <p>Our mission is simple: help you achieve your dream of living, studying, or working in Canada — with integrity, transparency, and excellence.</p>
+        </div>
+      </section>
+
+      <!-- What We Do -->
+      <section class="section">
+        <h2 class="section-title">What We Do</h2>
+        <div class="section-content">
+          <p>We provide end-to-end assistance for:</p>
+          <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+            <li>Permanent Residency Applications</li>
+            <li>Student & Work Visas</li>
+            <li>Job Placement in Canada</li>
+            <li>Family Sponsorship</li>
+            <li>Document Preparation & Submission</li>
+            <li>Interview Coaching & Eligibility Assessment</li>
+          </ul>
+          <p>Every step of your journey is handled by experienced professionals who understand Canadian immigration policies inside out.</p>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="section">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <div class="why-choose-grid">
+          <div class="why-item">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Trusted Experts</h3>
+            <p>IRCC-certified consultants with 10+ years experience.</p>
+          </div>
+          <div class="why-item">
+            <i class="fas fa-check-circle"></i>
+            <h3>High Success Rate</h3>
+            <p>Over 95% approval rate for visa applications.</p>
+          </div>
+          <div class="why-item">
+            <i class="fas fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Personalized guidance at every stage.</p>
+          </div>
+          <div class="why-item">
+            <i class="fas fa-globe"></i>
+            <h3>Global Reach</h3>
+            <p>Serving clients from US, Switzerland, Australia, Spain, Germany, and more.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="testimonials">
+        <h2 class="section-title">Client Testimonials</h2>
+        <div class="testimonial-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <img src="imgs/Lauren.jpeg" alt="Client Testimonial 1" class="testimonial-image">
+            <p class="testimonial-quote">“I got my PR in just 3 weeks thanks to Visa Solutions. Their team was patient, professional, and always available.”</p>
+            <p class="testimonial-name">Lauren B.</p>
+            <p class="testimonial-country">USA → Canada</p>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <img src="imgs/Rajiv.jpeg" alt="Client Testimonial 2" class="testimonial-image">
+            <p class="testimonial-quote">“The job offer they secured for me changed my life. I’m now working as a Software Developer in Toronto!”</p>
+            <p class="testimonial-name">Rajiv K.</p>
+            <p class="testimonial-country">India → Canada</p>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <img src="imgs/maria.jpg" alt="Client Testimonial 3" class="testimonial-image">
+            <p class="testimonial-quote">“From document prep to interview coaching — they handled everything. Highly recommend!”</p>
+            <p class="testimonial-name">Maria L.</p>
+            <p class="testimonial-country">Philippines → Canada</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Success Gallery -->
+      <section class="gallery-section">
+        <h2 class="section-title">Our Success Gallery</h2>
+        <p style="text-align: center; margin-bottom: 1.5rem; color: #666;">See the proof — real clients, real visas, real success stories.</p>
+        <div class="gallery-grid">
+          <!-- Gallery Item 1 -->
+          <div class="gallery-item">
+            <img src="imgs/Lagos.jpeg" alt="Successful Application - PR Card" class="gallery-image">
+            <div class="gallery-caption">Approved for  Visitor Visa - Lagos to Toronto</div>
+          </div>
+
+          <!-- Gallery Item 2 -->
+          <div class="gallery-item">
+            <img src="imgs/workmoroco.png" alt="Client with Work Visa" class="gallery-image">
+            <div class="gallery-caption">Work Visa Approved - Morocco to Vancouver</div>
+          </div>
+
+          <!-- Gallery Item 3 -->
+          <div class="gallery-item">
+            <img src="imgs/study.jpeg" alt="Student Visa Stamp" class="gallery-image">
+            <div class="gallery-caption">Study Permit Issued - UK to Montreal</div>
+          </div>
+
+          <!-- Gallery Item 4 -->
+          <div class="gallery-item">
+            <img src="imgs/familyspon.png" alt="Family Reunion Visa" class="gallery-image">
+            <div class="gallery-caption">Family Sponsorship Approved - India to Calgary</div>
+          </div>
+
+          <!-- Gallery Item 5 -->
+          <div class="gallery-item">
+            <img src="imgs/workapp.PNG" alt="Client Celebration Photo" class="gallery-image">
+            <div class="gallery-caption">Application for Work Permit - Filled Online!</div>
+          </div>
+
+          <!-- Gallery Item 6 -->
+          <div class="gallery-item">
+            <img src="imgs/resdpermit.jpeg" alt="Residence Permit" class="gallery-image">
+            <div class="gallery-caption">Residence Permit - Issued in 2 Weeks</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Visa Solutions Worldwide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visa Services – Visa Solutions Worldwide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #d32f2f;
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo img {
+      height: 40px;
+      content: url('imgs/logo.png');
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 1.6rem;
+    }
+
+    .nav-menu a {
+      color: white;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-menu a:hover {
+      opacity: 0.85;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px;
+    }
+
+    main {
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .page-header h1 {
+      color: #d32f2f;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .visa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .visa-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .visa-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-header {
+      background: #d32f2f;
+      color: white;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-body h3 {
+      color: #d32f2f;
+      margin: 1rem 0 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    .card-body ul {
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-body li {
+      margin-bottom: 0.4rem;
+    }
+
+    .optional {
+      color: #666;
+      font-style: italic;
+    }
+
+    .apply-btn {
+      display: inline-block;
+      background: #d32f2f;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      transition: background 0.2s;
+    }
+
+    .apply-btn:hover {
+      background: #b71c1c;
+    }
+
+    footer {
+      background: #fafafa;
+      padding: 1.8rem 0;
+      text-align: center;
+      border-top: 1px solid #eee;
+      margin-top: 3rem;
+      color: #666;
+    }
+
+    /* Mobile Hamburger */
+    @media (max-width: 767px) {
+      .nav-menu {
+        display: none !important;
+      }
+
+      .nav-menu.active {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #d32f2f;
+        padding: 1rem 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        list-style: none;
+        gap: 0;
+      }
+
+      .nav-menu.active li {
+        text-align: left;
+        padding-left: 1.5rem;
+      }
+
+      .nav-menu.active a {
+        padding: 0.8rem 0;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .header-content {
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <img src="imgs/logo.png" alt="Visa Solutions Logo">
+        <span>Visa Solutions</span>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="visa-services.html"><i class="fas fa-passport"></i> Visa Services</a></li>
+        <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Job Offers</a></li>
+        <li><a href="success-stories.html"><i class="fas fa-star"></i> Success Stories</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li><a href="contact.php"><i class="fas fa-envelope"></i> Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>Visa Services Worldwide</h1>
+        <p>Professional assistance for all your global visa needs</p>
+      </div>
+
+      <div class="visa-grid">
+        <!-- Permanent Residency -->
+        <div class="visa-card">
+          <div class="card-header">
+            <h2><i class="fas fa-house-user"></i> Permanent Residency</h2>
+            <div class="price">$2,500</div>
+          </div>
+          <div class="card-body">
+            <h3>What it is</h3>
+            <p>Pathway to live and work permanently in Canada or other countries.</p>
+
+            <h3>Eligibility</h3>
+            <ul>
+              <li>Points-based system (age, education, work exp)</li>
+              <li>Language proficiency (IELTS/CELPIP)</li>
+              <li>No criminal record</li>
+            </ul>
+
+            <h3>Required Documents</h3>
+            <ul>
+              <li>Passport</li>
+              <li>Educational transcripts <span class="optional">(Optional)</span></li>
+              <li>Medical exam</li>
+            </ul>
+
+            <h3>Processing Time</h3>
+            <p>2 – 3 weeks</p>
+
+           <a href="contact.php?visa=Permanent+Residency" class="apply-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Student Visa -->
+        <div class="visa-card">
+          <div class="card-header">
+            <h2><i class="fas fa-graduation-cap"></i> Student Visa</h2>
+            <div class="price">$1,200</div>
+          </div>
+          <div class="card-body">
+            <h3>What it is</h3>
+            <p>Study at accredited institutions in Canada or abroad.</p>
+
+            <h3>Eligibility</h3>
+            <ul>
+              <li>Letter of Acceptance</li>
+              <li>Proof of funds</li>
+              <li>Intent to leave after studies</li>
+            </ul>
+
+            <h3>Required Documents</h3>
+            <ul>
+              <li>Passport</li>
+              <li>LOA from school</li>
+            </ul>
+
+            <h3>Processing Time</h3>
+            <p>2 weeks</p>
+
+           <a href="contact.php?visa=Permanent+Residency" class="apply-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Work Visa -->
+        <div class="visa-card">
+          <div class="card-header">
+            <h2><i class="fas fa-briefcase"></i> Work Visa</h2>
+            <div class="price">$1,800</div>
+          </div>
+          <div class="card-body">
+            <h3>What it is</h3>
+            <p>Work legally in Canada with a valid job offer.</p>
+
+            <h3>Eligibility</h3>
+            <ul>
+              <li>Valid job offer from employer</li>
+              <li>LMIA (if required)</li>
+              <li>Relevant qualifications</li>
+            </ul>
+
+            <h3>Required Documents</h3>
+            <ul>
+              <li>Passport</li>
+              <li>Job offer letter</li>
+              <li>CV & certificates</li>
+            </ul>
+
+            <h3>Processing Time</h3>
+            <p>2 weeks</p>
+
+            <a href="contact.php?visa=Permanent+Residency" class="apply-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Tourist / Visitor Visa -->
+        <div class="visa-card">
+          <div class="card-header">
+            <h2><i class="fas fa-plane-departure"></i> Tourist / Visitor Visa</h2>
+            <div class="price">$400</div>
+          </div>
+          <div class="card-body">
+            <h3>What it is</h3>
+            <p>Visit Canada for tourism, family, or short stays.</p>
+
+            <h3>Eligibility</h3>
+            <ul>
+              <li>Valid reason for visit</li>
+              <li>Ties to home country</li>
+            </ul>
+
+            <h3>Required Documents</h3>
+            <ul>
+              <li>Passport</li>
+              <li>Invitation letter (if visiting family)</li>
+              <li>Travel itinerary</li>
+            </ul>
+
+            <h3>Processing Time</h3>
+            <p>1 week</p>
+
+            <a href="contact.php?visa=Permanent+Residency" class="apply-btn">Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Family Visa -->
+        <div class="visa-card">
+          <div class="card-header">
+            <h2><i class="fas fa-users"></i> Family Visa</h2>
+            <div class="price">$2,000</div>
+          </div>
+          <div class="card-body">
+            <h3>What it is</h3>
+            <p>Reunite with spouse, children, or parents in Canada.</p>
+
+            <h3>Eligibility</h3>
+            <ul>
+              <li>Sponsor must be PR/citizen</li>
+              <li>Meet income requirements</li>
+              <li>Genuine relationship</li>
+            </ul>
+
+            <h3>Required Documents</h3>
+            <ul>
+              <li>Passport</li>
+              <li>Marriage/birth certificates</li>
+              <li>Sponsor’s proof of status <span class="optional">(Optional)</span></li>
+            </ul>
+
+            <h3>Processing Time</h3>
+            <p>2 – 4 weeks</p>
+
+            <a href="contact.php?visa=Permanent+Residency" class="apply-btn">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Visa Solutions Worldwide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
